@@ -45,6 +45,14 @@ const card = (id, form) => {
 };
 const verdict = (id, form, t) => mode.check(card(id, form), t).verdict;
 
+test('verbs with two meanings have a different hint for each', () => {
+  const seen = new Set();
+  for (const it of ITEMS) { const k = it.name + '|' + it.hint; assert.ok(!seen.has(k), k); seen.add(k); }
+  assert.equal(card('hold-off-wait', 'd').answer, 'held off');
+  assert.equal(card('leave-out', 'n').answer, 'left out');
+  assert.equal(verdict('put-off', 'b', 'hold off'), 'wrong');
+});
+
 test('marking', () => {
   assert.equal(card('come-up-with', 'd').answer, 'came up with');
   assert.equal(verdict('come-up-with', 'd', 'come up with'), 'almost');   // wrong form

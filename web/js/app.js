@@ -10,7 +10,7 @@
 
   var modes = Blimey.modes;
   var mode = modes.filter(function (m) { return m.id === Progress.setting('mode'); })[0] || modes[0];
-  var S = { view: 'home', play: null, result: null };   // plain data, so an update can restore it
+  var S = { view: 'home', play: null, result: null, list: null };   // plain data, so an update can restore it
   var deck = null, since = 0, shownAt = 0;
 
   function level() { var l = Progress.setting('level:' + mode.id); return mode.levels.some(function (x) { return x.id === l; }) ? l : 0; }
@@ -19,7 +19,7 @@
 
   /* ───────── Home ───────── */
   function home() {
-    S.view = 'home'; S.play = S.result = null; deck = null;
+    S.view = 'home'; S.play = S.result = S.list = null; deck = null;
     var p = Progress.get(mode.id), all = mode.items(0), now = mode.items(level());
     var best = p.sessions.reduce(function (b, s) { return Math.max(b, Blimey.score(s)); }, -1);
     var rank = best < 0 ? 0 : Blimey.rankOf(mode, best);
@@ -37,14 +37,14 @@
       '<h2>' + mode.title + '</h2><p>' + mode.about + '</p>' +
       (mode.levels.length ? '<div class="levels" role="group" aria-label="Level">' + mode.levels.map(function (l) {
         return '<button data-level="' + l.id + '" aria-pressed="' + (l.id === level()) + '">' + l.name + '</button>'; }).join('') + '</div>' : '') +
-      '<p class="soft small">' + now.length + ' verbs, ' + mode.count(now).toLocaleString('en-GB') + ' different phrases</p>' +
-      '<button class="main big" id="start">Start</button></section>' +
+      '<p class="soft small">' + names(now) + ' verbs, ' + mode.count(now).toLocaleString('en-GB') + ' different phrases</p>' +
+      '<button class="main big" id="start">Start</button><button class="plain big" id="browse">Browse the list</button></section>' +
 
       '<section class="review"><h2>To review</h2>' +
       (weak.length ? '<p class="soft">These come up more often until you get them right.</p><ul class="verbs">' + weak.slice(0, 6).map(verb).join('') + '</ul>' +
         (weak.length > 6 ? '<p class="soft small">And ' + (weak.length - 6) + ' more.</p>' : '')
         : '<p class="soft">' + (p.sessions.length ? 'Nothing right now. Nicely done.' : 'Verbs you miss will be listed here.') + '</p>') +
-      '<div class="meter"><i style="width:' + (known / all.length * 100) + '%"></i></div><p class="soft small">' + known + ' of ' + all.length + ' mastered</p></section>' +
+      '<div class="meter"><i style="width:' + (known / all.length * 100) + '%"></i></div><p class="soft small">' + known + ' of ' + all.length + ' cards mastered</p></section>' +
 
       '<section class="progress"><h2>History</h2>' +
       (p.sessions.length ? '<svg id="chart" role="img" aria-label="Correct answers a minute in your latest sessions"></svg><p class="soft small">Correct answers a minute, ' +
@@ -74,6 +74,48 @@
     if (pts.length > 1) h += '<path d="' + line + '" fill="none" stroke="var(--redtext)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
     h += pts.map(function (v, i) { var last = i === pts.length - 1; return last || pts.length < 13 ? '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="' + (last ? 7 : 4) + '" fill="var(--redtext)" stroke="var(--bg)" stroke-width="' + (last ? 2 : 0) + '"/>' : ''; }).join('');
     svg.innerHTML = h;
+  }
+
+  /* Some verbs have two cards, one for each meaning. */
+  function names(items) {
+    var seen = {};
+    items.forEach(function (i) { seen[i.name] = 1; });
+    return Object.keys(seen).length;
+  }
+
+  /* ───────── The whole list ───────── */
+  function list() {
+    S.view = 'list';
+    S.list = S.list || { mode: mode.id, q: '', level: 0 };
+    show('<header class="hero listhead"><div class="wrap"><button id="home">Back</button><h1>' + mode.title + '</h1></div></header>' +
+      '<div class="find"><div class="wrap"><input id="find" type="search" placeholder="Search verbs or meanings" aria-label="Search verbs or meanings" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">' +
+      '<div class="levels" role="group" aria-label="Level">' + mode.levels.map(function (l) { return '<button data-show="' + l.id + '">' + l.name + '</button>'; }).join('') + '</div></div></div>' +
+      '<div class="wrap"><p class="soft small" id="found" role="status"></p><ul class="all" id="all"></ul></div>');
+    $('find').value = S.list.q;
+    rows();
+  }
+  function rows() {
+    var q = S.list.q.trim().toLowerCase(), boxes = Progress.get(mode.id).boxes;
+    var hits = mode.items(S.list.level).filter(function (i) {
+      return !q || [i.name, i.hint].concat(i.also || []).join('|').toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) {   // verbs that match come before meanings that match
+      var x = a.name.indexOf(q) >= 0, y = b.name.indexOf(q) >= 0;
+      return y - x || a.name.localeCompare(b.name) || a.level - b.level;
+    });
+    app.querySelectorAll('[data-show]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.show === S.list.level); });
+    $('found').textContent = !hits.length ? 'Nothing matches “' + S.list.q.trim() + '”' + (S.list.level ? ' at this level.' : '.')
+      : hits.length + (hits.length === 1 ? ' card' : ' cards') + '. Tap one for an example.';
+    $('all').innerHTML = hits.map(function (i) {
+      var b = boxes[i.id], st = !b ? ['New', ''] : b[0] <= 1 ? ['To review', 'weak'] : b[0] >= Blimey.MAX ? ['Mastered', 'known'] : ['Learning', ''];
+      return '<li><details data-id="' + i.id + '"><summary><b>' + i.name + '</b><span class="tag ' + st[1] + '">' + st[0] + '</span><span class="hint">' + i.hint + '</span></summary></details></li>';
+    }).join('');
+  }
+  /* A fresh example each time a verb is opened. */
+  function example(d) {
+    var i = mode.items(0).filter(function (x) { return x.id === d.dataset.id; })[0], c = mode.card(i), old = d.querySelector('div');
+    if (old) old.remove();
+    d.insertAdjacentHTML('beforeend', '<div><p>' + c.before + '<strong>' + c.answer + '</strong>' + c.after + '</p>' +
+      (i.also && i.also.length ? '<p class="soft small">Also accepted: ' + i.also.join(', ') + '</p>' : '') + '</div>');
   }
 
   /* ───────── Practice ───────── */
@@ -169,6 +211,8 @@
     if (!b) return;
     if (b.dataset.level) { Progress.setting('level:' + mode.id, +b.dataset.level); var y = scrollY; home(); scrollTo(0, y); app.querySelector('[aria-pressed=true][data-level]').focus({ preventScroll: true }); }
     else if (b.dataset.mode) { mode = modes.filter(function (m) { return m.id === b.dataset.mode; })[0]; Progress.setting('mode', mode.id); home(); }
+    else if (b.dataset.show) { S.list.level = +b.dataset.show; rows(); }
+    else if (b.id === 'browse') { list(); scrollTo(0, 0); }
     else if (b.id === 'start') start();
     else if (b.id === 'check') submit(false);
     else if (b.id === 'reveal') submit(true);
@@ -177,8 +221,10 @@
     else if (b.id === 'home') { home(); scrollTo(0, 0); }
     else if (b.id === 'clear') { $('wipe-mode').textContent = mode.title.toLowerCase(); $('wipe').showModal(); }
   });
-  app.addEventListener('input', function (e) { if (e.target.id === 'answer') typed(); });
+  app.addEventListener('input', function (e) { if (e.target.id === 'answer') typed(); else if (e.target.id === 'find') { S.list.q = e.target.value; rows(); } });
+  app.addEventListener('toggle', function (e) { if (e.target.open && e.target.dataset.id) example(e.target); }, true);
   app.addEventListener('keydown', function (e) {
+    if (e.target.id === 'find' && e.key === 'Enter') e.target.blur();
     if (e.target.id === 'answer' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (!e.repeat) submit(false); }
   });
   $('wipe-no').onclick = function () { $('wipe').close(); };
@@ -196,14 +242,14 @@
   window.blimeyBack = function () {
     if ($('wipe').open) $('wipe').close();
     else if (S.view === 'play') stop();
-    else if (S.view === 'result') home();
+    else if (S.view === 'result' || S.view === 'list') { home(); scrollTo(0, 0); }
     else return false;
     return true;
   };
 
   /* Start, or carry on where an update interrupted. */
   function boot(saved) {
-    var old = saved && saved.S, m = old && modes.filter(function (x) { return x.id === (old.play || old.result || {}).mode; })[0];
+    var old = saved && saved.S, m = old && modes.filter(function (x) { return x.id === (old.play || old.result || old.list || {}).mode; })[0];
     try {
       if (!m) throw 0;
       mode = m; S = old;
@@ -211,7 +257,8 @@
         deck = new Blimey.Deck(mode.items(S.play.level), Progress.get(mode.id).boxes, saved.deck);
         since = S.play.fb ? 0 : Date.now();
         play();
-      } else result();
+      } else if (S.view === 'list') list();
+      else result();
     } catch (e) { home(); }
     Progress.connect();
   }

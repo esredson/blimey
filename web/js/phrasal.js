@@ -10,7 +10,8 @@ var Phrasal = (function (Blimey, BANK, NAMES) {
     dream: ['dreams', 'dreamed|dreamt', 'dreamed|dreamt', 'dreaming'], fall: ['falls', 'fell', 'fallen', 'falling'],
     fight: ['fights', 'fought', 'fought', 'fighting'], find: ['finds', 'found', 'found', 'finding'],
     get: ['gets', 'got', 'got|gotten', 'getting'], give: ['gives', 'gave', 'given', 'giving'], go: ['goes', 'went', 'gone', 'going'],
-    grow: ['grows', 'grew', 'grown', 'growing'], hang: ['hangs', 'hung', 'hung', 'hanging'], keep: ['keeps', 'kept', 'kept', 'keeping'],
+    grow: ['grows', 'grew', 'grown', 'growing'], hang: ['hangs', 'hung', 'hung', 'hanging'], have: ['has', 'had', 'had', 'having'], hold: ['holds', 'held', 'held', 'holding'], keep: ['keeps', 'kept', 'kept', 'keeping'],
+    leave: ['leaves', 'left', 'left', 'leaving'],
     let: ['lets', 'let', 'let', 'letting'], make: ['makes', 'made', 'made', 'making'], pay: ['pays', 'paid', 'paid', 'paying'],
     put: ['puts', 'put', 'put', 'putting'], ring: ['rings', 'rang', 'rung', 'ringing'], run: ['runs', 'ran', 'run', 'running'],
     set: ['sets', 'set', 'set', 'setting'], show: ['shows', 'showed', 'shown|showed', 'showing'], shut: ['shuts', 'shut', 'shut', 'shutting'],
@@ -19,7 +20,7 @@ var Phrasal = (function (Blimey, BANK, NAMES) {
     think: ['thinks', 'thought', 'thought', 'thinking'], throw: ['throws', 'threw', 'thrown', 'throwing'],
     wake: ['wakes', 'woke', 'woken', 'waking'], wear: ['wears', 'wore', 'worn', 'wearing'], wind: ['winds', 'wound', 'wound', 'winding']
   };
-  var DOUBLES = ['chat', 'drag', 'drop', 'nod', 'shrug', 'step', 'stop', 'wrap'];
+  var DOUBLES = ['chat', 'crop', 'drag', 'drop', 'nod', 'shrug', 'step', 'stop', 'wrap'];
   var FORMS = ['b', 's', 'd', 'n', 'g'];
 
   function conjugate(v) {

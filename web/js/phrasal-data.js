@@ -135,6 +135,35 @@ var PHRASAL_BANK = [
     'What time can we [b] at the {hotel|hostel|guest house}?',
     'You should [b] {two|three} hours before your {flight|plane leaves}.',
     'They [d] {late at night|just before midnight|at noon} and went straight to their room.']],
+  ['go-on', 1, 'go on', 'Happen (often used to ask about a situation)', [], [
+    "What's [g] {in here|next door|over there}?",
+    'Nobody {would tell me|seemed to know|could explain} what was [g].',
+    "There's a lot [g] {at work|in town|at school} {this week|at the moment}.",
+    'You have no idea what [s] in {that house|their kitchen|his head}.']],
+  ['check-out-leave', 1, 'check out', 'Pay and leave a hotel', [], [
+    'We have to [b] {by eleven|before noon|by ten o\'clock}.',
+    'They [d] of the {hotel|hostel} {early|after breakfast|at dawn}.',
+    'Has the {couple|family|guest} in room {12|205|31} [n] yet?']],
+  ['give-away-free', 1, 'give away', 'Let people have something without paying', [], [
+    'The shop is [g] {free samples|balloons|old stock} {today|this morning}.',
+    'He [d] most of his {books|money|clothes} before he moved abroad.',
+    "I'm going to [b] {these toys|my old bike|this sofa}."]],
+  ['hang-out', 1, 'hang out', 'Spend time relaxing with people or in a place', ['hang around'], [
+    "We usually [b] {at the beach|in the park|at Ben's house} {after school|at weekends}.",
+    "She's [g] with {her cousins|some friends|her flatmates} {tonight|this afternoon}.",
+    'They [d] {at the café|by the pool} {all day|until sunset}.']],
+  ['blow-up-inflate', 1, 'blow up', 'Fill with air', ['pump up'], [
+    'Can you help me [b] {these balloons|the airbed|this beach ball}?',
+    'He [d] {thirty|fifty|a hundred} balloons for the party.',
+    "She's [g] the {paddling pool|airbed|balloons} {in the garden|now}."]],
+  ['cheer-up', 1, 'cheer up', 'Become, or make someone, happier', ['perk up'], [
+    "Please [b]! {It's only a game|Things will get better|The sun is out}.",
+    'I [d] my {sister|flatmate|grandad} with {a silly joke|some chocolate|flowers}.',
+    'He soon [d] when {the food arrived|his friends came|he heard the news}.']],
+  ['hold-on', 1, 'hold on', 'Wait for a short time', ['hang on'], [
+    "Please [b] {a second|a minute|a moment}; I'll {get a pen|check for you|call him}.",
+    'Could you [b] while I {find my glasses|close the door|ask my boss}?',
+    'She [d] for {ten minutes|half an hour}, but nobody {answered|came}.']],
 
   // ───────────── Confident ─────────────
   ['come-up-with', 2, 'come up with', 'Think of, invent or produce', ['think up', 'dream up'], [
@@ -337,6 +366,122 @@ var PHRASAL_BANK = [
     "I've [n] {three pairs of trainers|these boots|my favourite jeans} already.",
     'These {batteries|brake pads|carpets} [b] {quickly|after a year or so}.',
     'He [d] the {sofa|brakes|keyboard} in {six months|less than a year}.']],
+  ['come-up-arise', 2, 'come up', 'Happen unexpectedly', ['crop up'], [
+    "Sorry, I can't make it. Something has [n] at {work|home|school}.",
+    '{A problem|A small delay|An emergency} [d] {at the last minute|just before lunch}, so we cancelled.',
+    'If anything [s], {call me|let me know|send me a message}.']],
+  ['come-up-mention', 2, 'come up', 'Be mentioned or discussed', ['crop up'], [
+    'Your name [d] {in the meeting|over dinner|twice} {yesterday|last night}.',
+    'The {question of money|subject of school|topic of pay} always [s] {in the end|at family dinners}.',
+    'Did {the wedding|my report|the new job} [b] in your conversation?']],
+  ['check-out-look', 2, 'check out', 'Look at something because it may be interesting', ['take a look at', 'have a look at'], [
+    'You should [b] {that new café|their latest album|this website}.',
+    'We [d] the {market|new gallery|beach bar} {on Saturday|after work}.',
+    "I'm [g] a few {flats|gyms|schools} {this weekend|near the station}."]],
+  ['give-in', 2, 'give in', 'Finally agree to something after refusing', ['cave in', 'give way'], [
+    'She asked {ten times|every day|all week}, and in the end I [d].',
+    'The government refuses to [b] to {the strikers|their demands|pressure}.',
+    'He always [s] when {the children cry|she smiles|the dog looks at him}.']],
+  ['get-through-survive', 2, 'get through', 'Reach the end of a difficult time', [], [
+    "I don't know how we [d] {that winter|those first months|last year}.",
+    '{Coffee|Music|Good company} helps me [b] {the day|Mondays|long night shifts}.',
+    "We've [n] {worse|harder times|bigger problems} than this before."]],
+  ['get-through-phone', 2, 'get through', 'Reach someone by phone', [], [
+    "I've been calling all {morning|day|afternoon}, but I can't [b].",
+    'She finally [d] to {the bank|her doctor|customer service} after {an hour|twenty minutes}.',
+    "It's almost impossible to [b] to {them|the office|the airline} {on Mondays|at lunchtime}."]],
+  ['go-ahead', 2, 'go ahead', 'Begin to do something, often after getting permission', [], [
+    "We've decided to [b] with the {sale|wedding|project} {anyway|despite the cost}.",
+    'They [d] and {booked the tickets|started without us|ordered dessert}.',
+    'If you want to {ask a question|open a window|use my phone}, please [b].']],
+  ['put-out', 2, 'put out', 'Stop something burning', [], [
+    'It took {hours|all night|three days} to [b] the {fire|flames}.',
+    'She [d] the {campfire|barbecue|flames} with {water|sand}.',
+    'Please [b] your {cigarette|cigar} before you {come in|get on the bus}.']],
+  ['take-on-accept', 2, 'take on', 'Accept work or responsibility', [], [
+    "She's [n] too much {work|responsibility} {this year|again}.",
+    "I can't [b] any more {projects|students|clients} {this month|until June}.",
+    'He [d] the {job|role|challenge} without {complaining|asking questions}.']],
+  ['take-over', 2, 'take over', 'Get control of something', [], [
+    '{@n} will [b] the {project|shop|team} when {I leave|the boss retires|the year ends}.',
+    'A {rival|foreign company|large bank} [d] the {business|airline|newspaper} {last year|in 2020}.',
+    "Can you [b] the {driving|cooking} for a while? {I'm tired|My back hurts}."]],
+  ['blow-up-explode', 2, 'blow up', 'Explode, or destroy with a bomb', [], [
+    'The {car|boat|old bridge} [d] {in front of us|seconds later|with a loud bang}.',
+    'They had to [b] the {tunnel|old factory|bridge}.',
+    'The {gas cooker|engine|battery} nearly [d] {in my face|last night}.']],
+  ['break-up', 2, 'break up', 'Separate (a couple or a group)', ['split up'], [
+    'Did you hear that Anna and {Ben|Leo|Jack} have [n]?',
+    'They [d] {after ten years|just before Christmas|last summer}.',
+    'The band [d] {in 1970|after one album|because of money}.']],
+  ['come-out', 2, 'come out', 'Be published or become available', [], [
+    'Her new {book|album|film} [s] {in March|next week|on Friday}.',
+    'The {report|first issue|game} [d] {ten years ago|last month}.',
+    'When is the next {season|phone|book} [g]?']],
+  ['count-on', 2, 'count on', 'Trust someone to help, or expect something to happen', ['rely on', 'depend on', 'bank on'], [
+    'You can always [b] {your family|old friends|me}.',
+    "We're [g] {your support|good weather|a quick answer}.",
+    'I [d] {his help|an early finish|her support}, but I was disappointed.']],
+  ['cut-off', 2, 'cut off', 'Disconnect from a supply or from other places', [], [
+    "They [d] the {electricity|water|gas} because {we hadn't paid|of the storm}.",
+    'The {snow|flood|storm} has [n] the {village|island|valley} from the outside world.',
+    "If you don't pay, the company will [b] your {phone|internet|electricity}."]],
+  ['fall-apart', 2, 'fall apart', 'Break into pieces, or fail completely', ['come apart'], [
+    'These {shoes|boots|chairs} are [g].',
+    'The {cake|old book|box} [d] in my hands.',
+    'After {the scandal|the divorce|she left}, everything [d].']],
+  ['go-over', 2, 'go over', 'Check something carefully', ['look over', 'run through', 'run over', 'go through'], [
+    "Let's [b] the {plan|figures|details} {once more|one last time}.",
+    'She [d] the {contract|essay|accounts} {twice|line by line|with a red pen}.',
+    'I was [g] my notes when {the exam started|the lights went out|you rang}.']],
+  ['move-on', 2, 'move on', 'Leave a subject or situation and start a new one', [], [
+    "Let's [b] to the next {question|topic|item}.",
+    "It's been a {year|long time} since {the divorce|she left}, and he still hasn't [n].",
+    'After {five years|a decade} in the same job, she was ready to [b].']],
+  ['shut-down', 2, 'shut down', 'Close permanently, or stop operating', ['close down'], [
+    'The {factory|mine|local cinema} [d] {in the nineties|last year}.',
+    "They're [g] {two branches|the old power station|the school}.",
+    'My {laptop|computer} keeps [g] {for no reason|without warning}.']],
+  ['turn-out', 2, 'turn out', 'Be discovered to be true in the end', [], [
+    'It [d] that {we were neighbours|he was right|the shop was closed}.',
+    'The {stranger|new teacher|caller} [d] to be {my cousin|a famous singer}.',
+    "If it [s] that {she lied|you're wrong|it was stolen}, what will you do?"]],
+  ['hold-up', 2, 'hold up', 'Delay', [], [
+    "Sorry I'm late. I was [n] {in traffic|at work|by the rain}.",
+    'The {strike|snow|accident} [d] {the trains|everyone|our flight} for {hours|most of the day}.',
+    "I don't want to [b] the {queue|meeting|others}."]],
+  ['fall-for-love', 2, 'fall for', 'Begin to love someone', [], [
+    'He [d] {her|his dance teacher|the girl in the bakery} {the day they met|immediately}.',
+    'I always [b] the wrong {person|type}.',
+    "She's [g] {a musician|her best friend|someone at work}."]],
+  ['leave-out', 2, 'leave out', 'Not include', ['miss out'], [
+    "You've [n] {a word|the date|an important detail} in {your email|the second line}.",
+    'She [d] the {garlic|cheese|nuts} because of her {guests|allergy}.',
+    "Don't [b] {anyone|your surname|the best part}!"]],
+  ['mix-up', 2, 'mix up', 'Confuse one thing or person with another', ['muddle up'], [
+    'I always [b] {the twins|their names|left and right}.',
+    'The {hospital|airline|hotel} [d] our {files|bags|bookings}.',
+    'He keeps [g] {salt and sugar|the two words|the dates}.']],
+  ['pass-on', 2, 'pass on', 'Give something, such as a message, to another person', [], [
+    'Could you [b] {this message|the news|my thanks} to {@n}?',
+    'She [d] {the recipe|her old clothes|the ring} to her {daughter|niece}.',
+    "I'm sorry, I forgot to [b] {your message|the information|the invitation}."]],
+  ['settle-down', 2, 'settle down', 'Start living a quiet, stable life in one place', [], [
+    'They got married and [d] in {a quiet village|Scotland|the suburbs}.',
+    "He's {forty|nearly fifty|only twenty}, and he has no plans to [b].",
+    'After years of {travelling|touring}, she has finally [n].']],
+  ['use-up', 2, 'use up', 'Finish all of something', [], [
+    'Who [d] all the {hot water|milk|printer ink}?',
+    'We need to [b] these {eggs|tomatoes|bananas} before they go bad.',
+    "I've [n] all my {data|savings|energy} already."]],
+  ['break-out', 2, 'break out', 'Start suddenly (a war, fire or disease)', [], [
+    'A fire [d] in the {kitchen|basement|factory next door} {last night|at midnight}.',
+    'War [d] {in 1939|a year later|that summer}.',
+    'If {fighting|panic|a fight} [s], {stay inside|call the police}.']],
+  ['hold-off-wait', 2, 'hold off', 'Wait before doing something', [], [
+    "Let's [b] until {we know more|prices fall|everyone agrees}.",
+    'They [d] on {buying a house|the announcement|the decision} until {spring|the new year}.',
+    "I'd [b] for {a week|a few days} and see what happens."]],
 
   // ───────────── Fluent ─────────────
   ['bring-about', 3, 'bring about', 'Cause something to happen', [], [
@@ -459,6 +604,50 @@ var PHRASAL_BANK = [
     "We've [n] the list to {three|five} {names|candidates|cities}.",
     'Can you [b] {your choices|the options|the search} a bit?',
     'Detectives are [g] their {search|list of suspects}.']],
+  ['hold-back', 3, 'hold back', 'Stop yourself from showing a feeling', ['fight back'], [
+    "She couldn't [b] her {tears|laughter|anger}.",
+    'He [d] a {smile|yawn|laugh} during the {speech|interview|ceremony}.',
+    'I was [g] my tears {all through the film|at the airport|as she spoke}.']],
+  ['give-away-secret', 3, 'give away', 'Reveal something secret', [], [
+    "Don't [b] {the ending|my secret|the surprise}!",
+    'His {smile|red face|voice} [d] the {truth|secret} {at once|immediately}.',
+    'She nearly [d] the {surprise|answer|plan} {by laughing|at dinner}.']],
+  ['take-on-hire', 3, 'take on', 'Employ', [], [
+    'The {hotel|bakery|factory} is [g] {extra staff|ten new workers|more drivers} for the {summer|holidays}.',
+    'They [d] {two apprentices|a new chef|three trainees} {last month|in May}.',
+    "We can't afford to [b] {anyone else|another assistant|more people}."]],
+  ['pay-off', 3, 'pay off', 'Bring good results in the end', [], [
+    'All that {hard work|practice|training} finally [d].',
+    'The risk [d]: {sales doubled|they won the final|she got the job}.',
+    'Your {patience|effort|studying} will [b] {in the end|one day}.']],
+  ['take-in-understand', 3, 'take in', 'Understand and remember what you hear or read', [], [
+    "I read the {page|letter|email} twice, but I didn't [b] a word.",
+    'It was hard to [b] {everything she said|so many names|the news}.',
+    "He {nodded|smiled}, but he hadn't [n] {anything|a single word}."]],
+  ['take-in-trick', 3, 'take in', 'Trick someone into believing something', [], [
+    "Don't be [n] by {his charm|her promises|that advert}.",
+    'The {email|website|salesman} [d] {thousands of people|my uncle|even the experts}.',
+    'I was completely [n] by {the fake letter|her story|his accent}.']],
+  ['fall-for-trick', 3, 'fall for', 'Be tricked by something', [], [
+    "I can't believe you [d] that {old trick|story|excuse}!",
+    "Don't [b] {his lies|that email|their special offer}.",
+    'Thousands of people have [n] this {scam|hoax}.']],
+  ['catch-on', 3, 'catch on', 'Become popular', ['take off'], [
+    'The {idea|game|fashion} never really [d] in {Britain|the south|big cities}.',
+    "I don't think {this haircut|that slogan|pineapple tea} will [b].",
+    'The {dance|app|trend} is [g] {fast|everywhere|among teenagers}.']],
+  ['back-down', 3, 'back down', 'Stop demanding something, or admit you were wrong', ['climb down', 'give in'], [
+    'Neither side {wanted|was willing} to [b].',
+    'The {manager|airline|council} [d] after {the protests|hundreds of complaints}.',
+    "She never [s] {in an argument|when she's sure she's right}."]],
+  ['let-off', 3, 'let off', 'Give someone little or no punishment', [], [
+    'The {judge|referee|teacher} [d] {both of them|the boys|the young man} with a warning.',
+    'He was [n] with {a small fine|a warning} because {it was his first offence|he apologised}.',
+    "The police won't [b] {drivers like that|anyone} this time."]],
+  ['hold-off-rain', 3, 'hold off', 'Not start yet (rain or a storm)', [], [
+    'Luckily, the {rain|storm|snow} [d] until {the evening|we got home|the match was over}.',
+    'I hope the rain [s] {for the wedding|until we finish|long enough for a picnic}.',
+    'If the {storm|rain} [s], we can {eat outside|finish painting}.']],
 ];
 
 if (typeof module !== 'undefined') module.exports = { PHRASAL_BANK: PHRASAL_BANK, PHRASAL_NAMES: PHRASAL_NAMES };

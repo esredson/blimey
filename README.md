@@ -11,7 +11,10 @@ Blimey writes a phrase with a gap and shows the meaning underneath. You type the
 > Can you ______ a better excuse than that?
 > *Think of, invent or produce* → **come up with**
 
-- 109 phrasal verbs at three levels (Everyday, Confident, Fluent) make 1,889 different phrases.
+- 142 phrasal verbs at three levels (Everyday, Confident, Fluent) make 2,680 different phrases. Some verbs have
+  two cards, one for each meaning, so there are 156 cards.
+- **Browse the list** on the home screen shows every card with its meaning, an example, the other answers
+  Blimey accepts, and how well you know it. You can search by verb or by meaning.
 - The answer must fit the phrase: "She ______ an idea" needs *came up with*.
 - **Correct** also covers other phrasal verbs that fit, such as *figure out* for *work out*.
 - **Almost** counts as correct: the right verb in the wrong form, or one slip in the spelling of the verb.
@@ -54,7 +57,7 @@ history. It is fine for personal use, not for the Play Store.
 | `web/js/phrasal-data.js` | The phrasal verbs, hints and sentence patterns. Add new ones here. |
 | `web/js/phrasal.js` | Builds phrases and marks answers |
 | `web/js/core.js` | Modes, ranks, flashcard scheduling, merging saved progress |
-| `web/js/app.js` | Home, practice and result screens |
+| `web/js/app.js` | Home, list, practice and result screens |
 | `web/js/progress.js` | Saves progress |
 | `web/js/stamps.js` | Rank stamps and postmarks |
 | `test/` | Run with `node --test test/*.test.js` |
