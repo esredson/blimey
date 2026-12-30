@@ -70,13 +70,43 @@ test('missed verbs come back after three cards, and weak ones come up more', () 
   const items = mode.items(0), deck = new Blimey.Deck(items, {});
   deck.record('put-off', 'wrong', 1);
   let last = 'put-off'; const seen = [];
-  for (let i = 0; i < 3; i++) { last = deck.next(mode, last).item; seen.push(last); }
-  assert.equal(seen[2], 'put-off');
+  for (let i = 0; i < 4; i++) { last = deck.next(mode, last).item; seen.push(last); }
+  assert.equal(seen.indexOf('put-off'), 3);
 
   const boxes = {}; items.forEach(i => { boxes[i.id] = [4, 1]; }); boxes['put-off'] = [0, 1];
   const d2 = new Blimey.Deck(items, boxes); let n = 0;
   for (let i = 0; i < 4000; i++) if (d2.pick(null).id === 'put-off') n++;
   assert.ok(n > 4000 / items.length * 6, `came up ${n} times`);
+});
+
+const play = (deck, cards, verdict) => {
+  const shown = []; let last = null;
+  for (let i = 0; i < cards; i++) { last = deck.next(mode, last).item; shown.push(last); deck.record(last, verdict(last, i), i + 1); }
+  return shown;
+};
+
+test('every verb is shown once before any repeats, except the missed ones', () => {
+  const items = mode.items(0), N = items.length;
+  for (let run = 0; run < 30; run++) {
+    assert.equal(new Set(play(new Blimey.Deck(items, {}), N, () => 'right')).size, N);
+    const missed = new Set();
+    const shown = play(new Blimey.Deck(items, {}), N + 20, (id, i) => (i < 100 && i % 5 === 0 && !missed.has(id) ? (missed.add(id), 'wrong') : 'right'));
+    const first = shown.slice(0, N + missed.size);
+    assert.equal(new Set(first).size, N);
+    first.forEach((id, i) => { if (first.indexOf(id) < i) assert.ok(missed.has(id), id); });
+  }
+  const a = play(new Blimey.Deck(items, {}), N, () => 'right').join(), b = play(new Blimey.Deck(items, {}), N, () => 'right').join();
+  assert.notEqual(a, b);
+});
+
+test('unseen verbs carry over to the next session, with weak ones slipped in', () => {
+  const items = mode.items(0), boxes = {};
+  const day1 = play(new Blimey.Deck(items, boxes), 30, () => 'right');
+  boxes[day1[0]] = [0, 99]; boxes[day1[1]] = [1, 99];
+  const day2 = play(new Blimey.Deck(items, boxes), 20, () => 'right');
+  assert.equal(day2.indexOf(day1[0]), 4);
+  assert.equal(day2.indexOf(day1[1]), 8);
+  assert.equal(day2.filter(id => day1.includes(id)).length, 2);
 });
 
 test('scores and ranks', () => {

@@ -30,17 +30,35 @@ var Blimey = (function () {
   /* ── Flashcards (Leitner boxes) ──
    * Each item sits in a box from 0 (struggling) to 4 (mastered); new ones start in 2.
    * Right: up one box. Wrong: back to 0, and again after three other cards.
-   * The lower the box, the more often an item comes up: 8, 4, 2, 1, 1/2.
+   * What comes next:
+   *   1. a missed item whose three cards have passed;
+   *   2. while some items have never been answered, one of those, in random order.
+   *      Weak items from earlier sessions are slipped in, one every few cards;
+   *   3. once everything has been seen, a weighted pick. The lower the box, the
+   *      more often an item comes up: 8, 4, 2, 1, 1/2.
    */
-  var MAX = 4, NEW = 2, RETRY = 3;
+  var MAX = 4, NEW = 2, RETRY = 3, REVIEW = 4;
   function boxOf(boxes, id) { return boxes[id] ? boxes[id][0] : NEW; }
 
   function Deck(items, boxes, saved) {
     this.items = items;
     this.boxes = boxes;
-    this.retry = (saved && saved.retry) || [];   // [[id, turns left]]
+    this.retry = (saved && saved.retry) || this.carryOver();   // [[id, cards to wait]]
     this.recent = (saved && saved.recent) || []; // sentences shown lately
   }
+  Deck.prototype.unseen = function () {
+    var boxes = this.boxes;
+    return this.items.filter(function (i) { return !boxes[i.id]; });
+  };
+  /* Weak items from earlier sessions, worst first, spread out among the unseen ones. */
+  Deck.prototype.carryOver = function () {
+    if (!this.unseen().length) return [];
+    var boxes = this.boxes;
+    return this.items.filter(function (i) { return boxOf(boxes, i.id) <= 1; })
+      .map(function (i) { return [i.id, boxOf(boxes, i.id) + Math.random()]; })
+      .sort(function (a, b) { return a[1] - b[1]; })
+      .map(function (r, k) { return [r[0], REVIEW * (k + 1)]; });
+  };
   Deck.prototype.record = function (id, verdict, now) {
     var box = boxOf(this.boxes, id);
     this.boxes[id] = [verdict === 'wrong' ? 0 : verdict === 'almost' ? box : Math.min(box + 1, MAX), now];
@@ -49,13 +67,15 @@ var Blimey = (function () {
   };
   Deck.prototype.pick = function (lastId) {
     this.retry.forEach(function (r) { r[1]--; });
-    var due = this.retry.filter(function (r) { return r[1] <= 0 && r[0] !== lastId; })[0];
+    var due = this.retry.filter(function (r) { return r[1] < 0 && r[0] !== lastId; })[0];
     if (due) {
       this.retry = this.retry.filter(function (r) { return r !== due; });
       var hit = this.items.filter(function (i) { return i.id === due[0]; })[0];
       if (hit) return hit;
     }
     var boxes = this.boxes;
+    var fresh = this.unseen().filter(function (i) { return i.id !== lastId; });
+    if (fresh.length) return fresh[Math.floor(Math.random() * fresh.length)];
     var pool = this.items.filter(function (i) { return i.id !== lastId; });
     if (!pool.length) pool = this.items;
     var weights = pool.map(function (i) { return 8 / Math.pow(2, boxOf(boxes, i.id)); });

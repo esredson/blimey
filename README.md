@@ -32,8 +32,12 @@ under a minute count as a minute.
 | Duke | 8 |
 | Sovereign | 10 |
 
-Verbs are scheduled in Leitner boxes. One you miss returns in a new phrase after three cards and stays
-frequent until you get it right a few times; one you know well comes up less.
+Verbs you have never answered come first, in random order, so you meet all of them before any repeats. The
+exceptions are the ones you miss: they return in a new phrase after three other cards, and weak ones from earlier
+sessions are slipped in every few cards.
+
+Once you have seen every verb at a level, Leitner boxes take over: weak verbs come up often, and the ones you
+know well come up less.
 
 ## Get the APK (no computer needed)
 
