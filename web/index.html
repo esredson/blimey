@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Blimey</title>
+<meta name="claude:search" content="Blimey is a flashcard app for practising English. It builds phrases with a missing phrasal verb, shows the meaning as a hint, and the learner types the answer. It keeps score in correct answers a minute, ranks from Page to Sovereign shown as postage stamps, a history chart and a list of verbs to review. Pillar-box red and airmail stripes. Also: phrasal verbs quiz, vocabulary trainer, spaced repetition.">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="app"></main>
+<dialog id="wipe" aria-labelledby="wipe-title">
+  <h2 id="wipe-title">Clear your history?</h2>
+  <p>This erases every session, your best rank and your flashcard progress for <span id="wipe-mode"></span>. It can't be undone.</p>
+  <div class="row"><button class="plain" id="wipe-no">Keep it</button><button class="main" id="wipe-yes">Clear history</button></div>
+</dialog>
+<script src="js/core.js"></script>
+<script src="js/phrasal-data.js"></script>
+<script src="js/phrasal.js"></script>
+<script src="js/stamps.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
